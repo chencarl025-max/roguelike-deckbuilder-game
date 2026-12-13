@@ -5,6 +5,9 @@ import { fileURLToPath } from 'node:url';
 import { buildDossier } from './vendor/makefun-game.ts';
 import { DOSSIER_MAX_BYTES, DOSSIER_MAX_IMAGES, DossierError, GAME_PATH_MAX_BYTES, INDEX_HTML_MAX_BYTES, type DossierCaps } from './vendor/makefun-game.ts';
 
+// Bellwake runs directly from game/index.html. This entry point copies the offline
+// game and its Chrome screenshots, then builds the dossier from those copies.
+const MAX_SCREENSHOT_BYTES = 256 * 1024;
 const here = fileURLToPath(new URL('.', import.meta.url));
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
 
@@ -19,7 +22,7 @@ if (existsSync(join(here, 'screenshots'))) cpSync(join(here, 'screenshots'), joi
 // screenshots/ and dossier.json).
 const caps: DossierCaps = {
   text_max_bytes: 163840,
-  screenshots: { max: 4, max_bytes: 262144 },
+  screenshots: { max: 4, max_bytes: MAX_SCREENSHOT_BYTES },
   game_max_files: 993,
   game_max_bytes: 50331648,
   game_path_max_bytes: 1000,
