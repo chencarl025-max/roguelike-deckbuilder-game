@@ -38,9 +38,10 @@ function living(){return run.foes.filter(f=>f.hp>0)}
 function damage(f,n,pierce=false){
   if(f.hp<=0||!n)return
   const stopped=pierce?0:Math.min(n,f.shield)
+  const lost=Math.min(f.hp,n-stopped)
   f.shield-=stopped
-  f.hp=Math.max(0,f.hp-n+stopped)
-  splash(f.id,n===stopped?'Blocked':'−'+(n-stopped))
+  f.hp-=lost
+  splash(f.id,lost?'−'+lost:'Blocked')
   if(!f.hp){
     run.kills++
     run.score+=100
